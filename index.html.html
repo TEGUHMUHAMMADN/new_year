@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Book For You — 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d9bd86;
+    --paper: #f2e8d6;
+    --ink: #29334a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #080d19;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(47,65,103,.45), transparent 65%),
+        linear-gradient(140deg,#080d19,#111a2c);
+}
+
+#stars, #fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#stars { z-index: -2; }
+#fireworks { z-index: 5; }
+
+.star {
+    position: absolute;
+    background: #fff1d0;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: .9; }
+}
+
+header {
+    position: absolute;
+    top: 22px;
+    width: 100%;
+    text-align: center;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    margin-top: 4px;
+    color: #929db1;
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+/* BOOK STAGE */
+
+.stage {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2200px;
+    padding: 85px 15px 105px;
+}
+
+.book {
+    position: relative;
+    width: min(820px,90vw);
+    height: min(510px,65vh);
+    height: min(510px,65dvh);
+    min-height: 0;
+    transform-style: preserve-3d;
+}
+
+/* CLOSED BOOK COVER */
+
+.closed-book {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,#263653,#101a2e);
+    border: 5px solid #26344d;
+    border-radius: 4px 12px 12px 4px;
+    box-shadow:
+        inset 0 0 0 2px #b99a67,
+        inset 0 0 0 10px #17243b,
+        12px 18px 30px rgba(0,0,0,.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 20;
+    transform-origin: left center;
+    transition: transform 1.5s cubic-bezier(.65,0,.25,1);
+    backface-visibility: hidden;
+}
+
+.closed-book::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(217,189,134,.6);
+    pointer-events: none;
+}
+
+.closed-book::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    right: -9px;
+    width: 8px;
+    background: linear-gradient(90deg,#c8b38f,#806c4d);
+    border-radius: 0 3px 3px 0;
+}
+
+.closed-book.open {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+.cover-decoration {
+    color: var(--gold);
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+.cover-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.cover-title {
+    color: #f5e9d0;
+    font-family: 'Cormorant Garamond',serif;
+    font-weight: 300;
+    font-size: clamp(45px,7vw,76px);
+    line-height: .95;
+    text-align: center;
+}
+
+.cover-title em {
+    display: block;
+    color: var(--gold);
+    margin-top: 10px;
+}
+
+.cover-year {
+    margin-top: 38px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 7px;
+    text-align: center;
+}
+
+.cover-bottom {
+    position: absolute;
+    bottom: 38px;
+    color: #a9a18f;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* OPEN BOOK */
+
+.open-book {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    transform-style: preserve-3d;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s .9s, visibility .5s .9s;
+}
+
+.open-book.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.base-page {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.07);
+}
+
+.base-page.left {
+    border-radius: 5px 0 0 5px;
+}
+
+.base-page.right {
+    border-radius: 0 5px 5px 0;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    position: absolute;
+    inset: 0;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backface-visibility: hidden;
+}
+
+.page-content::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(169,139,91,.3);
+    pointer-events: none;
+}
+
+.page-label {
+    color: #a68a5c;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(27px,4vw,48px);
+    font-weight: 400;
+    line-height: 1.08;
+}
+
+.page-title em {
+    color: #a88750;
+}
+
+.page-text {
+    color: #717b8b;
+    font-size: 9px;
+    line-height: 2.4;
+    max-width: 290px;
+    margin-top: 22px;
+    letter-spacing: .3px;
+}
+
+.ornament {
+    color: #b69a68;
+    margin: 22px 0;
+    font-size: 18px;
+    letter-spacing: 5px;
+}
+
+.page-quote {
+    font-family: 'Cormorant Garamond',serif;
+    font-style: italic;
+    font-size: clamp(19px,3vw,27px);
+    color: #a88750;
+    line-height: 1.45;
+    max-width: 280px;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 22px;
+    color: #a69a83;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* PAGE TURNING */
+
+.sheet {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(.645,.045,.355,1);
+}
+
+.sheet.flipped {
+    transform: rotateY(-180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.face.front {
+    border-radius: 0 5px 5px 0;
+    box-shadow: inset 8px 0 15px rgba(0,0,0,.08);
+}
+
+.face.back {
+    transform: rotateY(180deg);
+    border-radius: 5px 0 0 5px;
+    box-shadow: inset -8px 0 15px rgba(0,0,0,.08);
+}
+
+.cover-inside {
+    background: linear-gradient(145deg,#eee3cf,#e3d4b9);
+}
+
+/* SURPRISE */
+
+.surprise-btn {
+    padding: 12px 18px;
+    border: 1px solid #ae8c56;
+    background: transparent;
+    color: #a88750;
+    font-size: 8px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.surprise-btn:hover {
+    background: #a88750;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#surpriseText {
+    font-family: 'Cormorant Garamond',serif;
+    color: #a88750;
+    font-size: 22px;
+    font-style: italic;
+    margin-top: 18px;
+    animation: appear .8s both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* OPEN BUTTON */
+
+.open-btn {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 30px;
+    background: rgba(10,16,30,.9);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .3s;
+    z-index: 25;
+    white-space: nowrap;
+}
+
+.open-btn:hover {
+    background: var(--gold);
+    color: #111c32;
+}
+
+.open-btn.hidden {
+    display: none;
+}
+
+.hint {
+    position: absolute;
+    bottom: 95px;
+    width: 100%;
+    text-align: center;
+    color: #8490a4;
+    font-size: 8px;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+/* NAVIGATION CONTROLS */
+
+.controls {
+    position: absolute;
+    z-index: 40;
+    bottom: 25px;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.controls.visible {
+    display: flex;
+}
+
+.control-btn {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(217,189,134,.55);
+    border-radius: 50%;
+    background: rgba(10,16,30,.9);
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.control-btn:hover:not(:disabled) {
+    background: var(--gold);
+    color: #101626;
+}
+
+.control-btn:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.counter {
+    color: #aab1c0;
+    font-size: 9px;
+    letter-spacing: 3px;
+    min-width: 90px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+    header {
+        top: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .book {
+        width: 96vw;
+        height: min(430px,56vh);
+        height: min(430px,56dvh);
+    }
+
+    .stage {
+        padding: 75px 8px 110px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .page-title {
+        font-size: clamp(23px,6vw,35px);
+    }
+
+    .page-text {
+        font-size: 8px;
+        line-height: 2.1;
+        margin-top: 14px;
+    }
+
+    .page-label {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .page-quote {
+        font-size: 19px;
+    }
+
+    .cover-title {
+        font-size: 43px;
+    }
+
+    .cover-label {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    .cover-year {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .controls {
+        bottom: 18px;
+        gap: 15px;
+    }
+
+    .control-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hint {
+        bottom: 85px;
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .open-btn {
+        bottom: 28px;
+        padding: 12px 24px;
+    }
+}
+
+@media(max-height:500px) {
+
+    .stage {
+        padding: 65px 10px 85px;
+    }
+
+    .book {
+        height: min(330px,55vh);
+        min-height: 150px;
+    }
+
+    .cover-decoration {
+        margin-bottom: 8px;
+        font-size: 24px;
+    }
+
+    .cover-label {
+        margin-bottom: 10px;
+    }
+
+    .cover-title {
+        font-size: 38px;
+    }
+
+    .cover-year {
+        margin-top: 12px;
+    }
+
+    .cover-bottom {
+        bottom: 15px;
+    }
+
+    .open-btn {
+        bottom: 12px;
+        padding: 10px 20px;
+    }
+
+    .controls {
+        bottom: 12px;
+    }
+
+    .hint {
+        bottom: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<header>
+    <div class="logo">little moments.</div>
+    <div class="subtitle">A BOOK MADE JUST FOR YOU</div>
+</header>
+
+<main class="stage">
+
+<div class="book" id="book">
+
+    <div class="open-book" id="openBook">
+
+        <!-- PAGE 01 -->
+        <div class="base-page left">
+            <div class="page-content">
+                <div class="page-label">A Little Note</div>
+
+                <h2 class="page-title">
+                    For Someone<br>
+                    <em>Special.</em>
+                </h2>
+
+                <div class="ornament">✧</div>
+
+                <p class="page-text">
+                    Not every beautiful thing needs
+                    a grand introduction.
+
+                    <br><br>
+
+                    Sometimes, a few sincere words
+                    are enough to make an ordinary
+                    moment feel a little more special.
+                </p>
+
+                <div class="page-number">01</div>
+            </div>
+        </div>
+
+        <!-- PAGE 02 -->
+        <div class="base-page right">
+            <div class="page-content">
+                <div class="page-label">Chapter One</div>
+
+                <h2 class="page-title">
+                    A New Chapter<br>
+                    <em>Begins Tonight.</em>
+                </h2>
+
+                <div class="ornament">✧ ── ✧</div>
+
+                <p class="page-text">
+                    As the stars shine above and the
+                    fireworks light up the sky, here's
+                    a little something to welcome
+                    another beautiful year.
+
+                    <br><br>
+
+                    Happy New Year, 2027.
+                </p>
+
+                <div class="page-number">02</div>
+            </div>
+        </div>
+
+        <!-- SHEET 1 -->
+        <div class="sheet">
+
+            <div class="face front">
+                <div class="page-content">
+                    <div class="page-label">Chapter Two</div>
+
+                    <h2 class="page-title">
+                        Every Year Has<br>
+                        Its Own <em>Story.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <p class="page-text">
+                        Some moments were wonderful,
+                        some were unexpected, and some
+                        taught us things we never knew
+                        we needed to learn.
+
+                        <br><br>
+
+                        Every little moment became part
+                        of the journey that brought us here.
+                    </p>
+
+                    <div class="page-number">03</div>
+                </div>
+            </div>
+
+            <div class="face back">
+                <div class="page-content">
+                    <div class="page-label">Chapter Three</div>
+
+                    <h2 class="page-title">
+                        May Life Be<br>
+                        A Little More <em>Kind.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <p class="page-text">
+                        I hope this year brings you
+                        countless reasons to smile.
+
+                        <br><br>
+
+                        May your dreams find their way
+                        to reality, may your heart
+                        always find peace, and may
+                        every difficult day lead you
+                        somewhere beautiful.
+                    </p>
+
+                    <div class="page-number">04</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SHEET 2 -->
+        <div class="sheet">
+
+            <div class="face front">
+                <div class="page-content">
+                    <div class="page-label">Chapter Four</div>
+
+                    <h2 class="page-title">
+                        It's Always<br>
+                        The Little <em>Things.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <div class="page-quote">
+                        "The unexpected conversations.
+                        The random smiles.
+                        The smallest reasons to feel happy."
+                    </div>
+
+                    <p class="page-text">
+                        Sometimes, the most beautiful
+                        parts of life aren't grand
+                        celebrations.
+                    </p>
+
+                    <div class="page-number">05</div>
+                </div>
+            </div>
+
+            <div class="face back">
+                <div class="page-content">
+                    <div class="page-label">Chapter Five</div>
+
+                    <h2 class="page-title">
+                        A Little Wish,<br>
+                        Just For <em>You.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <p class="page-text">
+                        I hope there will be more
+                        laughter, more beautiful
+                        memories, more adventures,
+                        and more moments worth
+                        remembering.
+
+                        <br><br>
+
+                        I hope happiness always
+                        finds its way back to you.
+                    </p>
+
+                    <div class="page-number">06</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SHEET 3 -->
+        <div class="sheet">
+
+            <div class="face front">
+                <div class="page-content">
+                    <div class="page-label">Chapter Six</div>
+
+                    <h2 class="page-title">
+                        Here's To Another<br>
+                        Year Of <em>Possibilities.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <p class="page-text">
+                        Before this little book
+                        comes to an end, there's one
+                        more thing I'd like to share.
+                    </p>
+
+                    <button class="surprise-btn" id="surpriseBtn">
+                        OPEN YOUR LAST SURPRISE
+                    </button>
+
+                    <div id="surpriseText" class="hidden">
+                        You make ordinary moments special. ♡
+                    </div>
+
+                    <div class="page-number">07</div>
+                </div>
+            </div>
+
+            <div class="face back">
+                <div class="page-content">
+                    <div class="page-label">The End & A New Beginning</div>
+
+                    <h2 class="page-title">
+                        To More<br>
+                        Beautiful <em>Memories.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <div class="page-quote">
+                        "Some chapters end,
+                        but beautiful things
+                        are always worth carrying forward."
+                    </div>
+
+                    <p class="page-text">
+                        May 2027 be a year you'll
+                        always look back on with
+                        a smile.
+                    </p>
+
+                    <div class="page-number">08</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SHEET 4 -->
+        <div class="sheet">
+
+            <div class="face front">
+                <div class="page-content">
+                    <div class="page-label">A Final Thought</div>
+
+                    <h2 class="page-title">
+                        Always Keep<br>
+                        <em>Smiling.</em>
+                    </h2>
+
+                    <div class="ornament">✧</div>
+
+                    <p class="page-text">
+                        Thank you for being
+                        a part of this little story.
+                    </p>
+
+                    <div class="page-number">09</div>
+                </div>
+            </div>
+
+            <div class="face back cover-inside">
+                <div class="page-content">
+                    <div class="page-label">Until The Next Chapter</div>
+
+                    <h2 class="page-title">The End.</h2>
+
+                    <div class="ornament">✧ ── ✧</div>
+
+                    <p class="page-text">
+                        Made with a little extra thought.
+                        <br><br>
+                        2027 ♡
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FRONT COVER -->
+    <div class="closed-book" id="cover">
+
+        <div class="cover-decoration">✧</div>
+
+        <div class="cover-label">
+            A LITTLE SOMETHING FOR YOU
+        </div>
+
+        <h1 class="cover-title">
+            A New
+            <em>Beginning.</em>
+        </h1>
+
+        <div class="cover-year">
+            TWO THOUSAND TWENTY SEVEN
+        </div>
+
+        <div class="cover-bottom">
+            WITH LOVE & WARMEST WISHES
+        </div>
+
+    </div>
+
+</div>
+
+<button class="open-btn" id="openBtn">
+    OPEN THE BOOK ✧
+</button>
+
+<div class="hint" id="hint">
+    A LITTLE SURPRISE IS WAITING INSIDE
+</div>
+
+</main>
+
+<!-- NAVIGATION -->
+<div class="controls" id="controls">
+
+    <button class="control-btn" id="prevBtn">
+        ←
+    </button>
+
+    <div class="counter" id="counter">
+        OPEN BOOK
+    </div>
+
+    <button class="control-btn" id="nextBtn">
+        →
+    </button>
+
+</div>
+
+<script>
+
+// =====================================
+// BOOK SYSTEM
+// =====================================
+
+const cover = document.getElementById('cover');
+const openBook = document.getElementById('openBook');
+const openBtn = document.getElementById('openBtn');
+const hint = document.getElementById('hint');
+
+const controls = document.getElementById('controls');
+
+const sheets = Array.from(
+    document.querySelectorAll('.sheet')
+);
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const counter = document.getElementById('counter');
+
+let isOpen = false;
+let currentPage = 0;
+let busy = false;
+
+const totalPages = sheets.length;
+
+// OPEN BOOK
+function openTheBook() {
+
+    if(isOpen || busy) return;
+
+    busy = true;
+    isOpen = true;
+
+    cover.classList.add('open');
+    openBook.classList.add('visible');
+
+    openBtn.classList.add('hidden');
+    controls.classList.add('visible');
+
+    hint.textContent =
+        'TURN THE PAGE · ENJOY YOUR LITTLE ALBUM';
+
+    launchFireworks(5);
+
+    setTimeout(() => {
+        busy = false;
+        updateBook();
+    },1600);
+
+}
+
+// CLOSE BOOK
+function closeTheBook() {
+
+    if(!isOpen || busy || currentPage !== 0) return;
+
+    busy = true;
+    isOpen = false;
+
+    cover.classList.remove('open');
+    openBook.classList.remove('visible');
+
+    openBtn.classList.remove('hidden');
+    controls.classList.remove('visible');
+
+    hint.textContent =
+        'A LITTLE SURPRISE IS WAITING INSIDE';
+
+    counter.textContent = 'COVER';
+
+    setTimeout(() => {
+        busy = false;
+    },1600);
+
+}
+
+openBtn.addEventListener('click',openTheBook);
+
+// UPDATE PAGE STACK
+function updateBook() {
+
+    sheets.forEach((sheet,index) => {
+
+        if(index < currentPage) {
+
+            sheet.classList.add('flipped');
+            sheet.style.zIndex = index + 2;
+
+        } else {
+
+            sheet.classList.remove('flipped');
+            sheet.style.zIndex =
+                sheets.length - index + 10;
+
+        }
+
+    });
+
+    prevBtn.disabled = false;
+    nextBtn.disabled = currentPage === totalPages;
+
+    counter.textContent =
+        currentPage === totalPages
+        ? 'BACK COVER'
+        : 'OPEN · ' + currentPage + ' / ' + totalPages;
+
+    if(currentPage === 0) {
+        counter.textContent = 'OPEN BOOK';
+    }
+
+}
+
+// TURN PAGE
+function turnPage(direction) {
+
+    if(!isOpen || busy) return;
+
+    const next = currentPage + direction;
+
+    if(next < 0 || next > totalPages) return;
+
+    busy = true;
+    currentPage = next;
+
+    updateBook();
+
+    if(currentPage === totalPages) {
+        launchFireworks(5);
+    }
+
+    setTimeout(() => {
+        busy = false;
+    },1250);
+
+}
+
+nextBtn.addEventListener('click',() => {
+    turnPage(1);
+});
+
+prevBtn.addEventListener('click',() => {
+
+    if(currentPage === 0) {
+        closeTheBook();
+    } else {
+        turnPage(-1);
+    }
+
+});
+
+// KEYBOARD
+document.addEventListener('keydown',e => {
+
+    if(e.key === 'ArrowRight') {
+
+        if(!isOpen) {
+            openTheBook();
+        } else {
+            turnPage(1);
+        }
+
+    }
+
+    if(e.key === 'ArrowLeft' && isOpen) {
+
+        if(currentPage === 0) {
+            closeTheBook();
+        } else {
+            turnPage(-1);
+        }
+
+    }
+
+});
+
+// TOUCH / SWIPE
+let startX = 0;
+let startY = 0;
+
+const book = document.getElementById('book');
+
+book.addEventListener('touchstart',e => {
+
+    startX = e.changedTouches[0].screenX;
+    startY = e.changedTouches[0].screenY;
+
+},{passive:true});
+
+book.addEventListener('touchend',e => {
+
+    const dx = e.changedTouches[0].screenX - startX;
+    const dy = e.changedTouches[0].screenY - startY;
+
+    if(Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy)) return;
+
+    if(!isOpen) {
+
+        if(dx < 0) openTheBook();
+
+    } else {
+
+        turnPage(dx < 0 ? 1 : -1);
+
+    }
+
+},{passive:true});
+
+
+// =====================================
+// LAST SURPRISE
+// =====================================
+
+document.getElementById('surpriseBtn')
+.addEventListener('click',e => {
+
+    e.stopPropagation();
+
+    document.getElementById('surpriseText')
+        .classList.remove('hidden');
+
+    e.target.style.display = 'none';
+
+    launchFireworks(12);
+
+});
+
+
+// =====================================
+// STARS
+// =====================================
+
+const stars = document.getElementById('stars');
+
+for(let i=0;i<120;i++) {
+
+    const star = document.createElement('div');
+
+    star.className = 'star';
+
+    const size = Math.random()*2+1;
+
+    star.style.width = size+'px';
+    star.style.height = size+'px';
+
+    star.style.left = Math.random()*100+'%';
+    star.style.top = Math.random()*100+'%';
+
+    star.style.animationDelay = Math.random()*4+'s';
+
+    stars.appendChild(star);
+
+}
+
+
+// =====================================
+// FIREWORKS
+// =====================================
+
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+
+let W,H;
+let particles = [];
+let lastLaunch = 0;
+
+function resizeCanvas() {
+
+    const ratio = Math.min(window.devicePixelRatio || 1,2);
+
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = W*ratio;
+    canvas.height = H*ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+}
+
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+const colors = [
+    '#e6c78e',
+    '#fff0d0',
+    '#c5a0db',
+    '#f6a7a7',
+    '#9fc9df',
+    '#ffffff'
+];
+
+class Particle {
+
+    constructor(x,y,color) {
+
+        this.x=x;
+        this.y=y;
+        this.color=color;
+
+        const angle=Math.random()*Math.PI*2;
+        const speed=Math.random()*4+1;
+
+        this.vx=Math.cos(angle)*speed;
+        this.vy=Math.sin(angle)*speed;
+
+        this.alpha=1;
+        this.decay=Math.random()*.012+.008;
+        this.gravity=.035;
+        this.size=Math.random()*2+1;
+
+    }
+
+    update() {
+
+        this.x+=this.vx;
+        this.y+=this.vy;
+
+        this.vy+=this.gravity;
+        this.vx*=.99;
+
+        this.alpha-=this.decay;
+
+    }
+
+    draw() {
+
+        ctx.globalAlpha=Math.max(0,this.alpha);
+        ctx.fillStyle=this.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,this.y,
+            this.size,0,Math.PI*2
+        );
+
+        ctx.fill();
+
+    }
+
+}
+
+function explode(x,y) {
+
+    const color=colors[
+        Math.floor(Math.random()*colors.length)
+    ];
+
+    for(let i=0;i<90;i++) {
+        particles.push(new Particle(x,y,color));
+    }
+
+}
+
+function launchFireworks(amount=1) {
+
+    for(let i=0;i<amount;i++) {
+
+        setTimeout(() => {
+
+            explode(
+                Math.random()*W*.8+W*.1,
+                Math.random()*H*.4+H*.1
+            );
+
+        },i*400);
+
+    }
+
+}
+
+function animate(time) {
+
+    requestAnimationFrame(animate);
+
+    ctx.clearRect(0,0,W,H);
+
+    if(time-lastLaunch>2500) {
+
+        explode(
+            Math.random()*W*.8+W*.1,
+            Math.random()*H*.4+H*.1
+        );
+
+        lastLaunch=time;
+
+    }
+
+    particles=particles.filter(p=>p.alpha>0);
+
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+
+    ctx.globalAlpha=1;
+
+}
+
+requestAnimationFrame(animate);
+
+setTimeout(() => launchFireworks(5),1000);
+
+</script>
+
+</body>
+</html>
